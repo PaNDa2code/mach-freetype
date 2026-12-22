@@ -1192,10 +1192,10 @@ pub const Tag = struct {
         return .{ .handle = c.hb_tag_from_string(str.ptr, @intCast(str.len)) };
     }
 
-    pub fn toString(self: Tag) []const u8 {
+    pub fn toString(self: Tag) [4]u8 {
         var str: [4]u8 = undefined;
         c.hb_tag_to_string(self.handle, &str[0]);
-        return &str;
+        return str;
     }
 };
 

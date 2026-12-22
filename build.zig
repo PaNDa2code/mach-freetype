@@ -118,6 +118,7 @@ pub fn build(b: *std.Build) !void {
         .optimize = optimize,
     });
     hb_tc.addIncludePath(hurfbuzz_upstream.path("src"));
+    hb_tc.addIncludePath(harfbuzz_lib.getEmittedIncludeTree());
     hb_tc.addIncludePath(freetype_lib.getEmittedIncludeTree());
     const hb_mod = hb_tc.createModule();
 
